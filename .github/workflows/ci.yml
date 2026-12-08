@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: avm
+          POSTGRES_PASSWORD: avm
+          POSTGRES_DB: avm_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U avm -d avm_test"
+          --health-interval 5s
+          --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgresql://avm:avm@localhost:5432/avm_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q --durations=10
+
+  compose-smoke:
+    runs-on: ubuntu-latest
+    env:
+      AVM_WORLD: small
+      AVM_TODAY: "2025-06-30"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bring up the stack (small world)
+        run: docker compose up -d --build --wait --wait-timeout 1500
+      - name: Smoke test every README command
+        run: bash scripts/smoke.sh
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs --no-color --tail 200
+      - run: docker compose down -v

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valuation widget demo</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f8; color: #1d2733; }
+    header { background: #1f3a5f; color: #fff; padding: 18px 32px; font-size: 18px; }
+    main { display: flex; gap: 48px; padding: 40px 32px; align-items: flex-start; flex-wrap: wrap; }
+    .copy { max-width: 420px; line-height: 1.5; }
+    .copy h1 { color: #1f3a5f; font-size: 28px; margin-top: 0; }
+    .note { font-size: 12px; color: #5a6470; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <header>Demo host page (stands in for the brokerage's site)</header>
+  <main>
+    <div class="copy">
+      <h1>Thinking about selling?</h1>
+      <p>Enter the property's address for an estimated value range based on recent comparable sales. If the
+        comparables can't support a range, one of our brokers will call you instead.</p>
+      <p class="note">Every company, address and person in this demo is made up. Try an address such as one the
+        suggestions offer after three characters.</p>
+    </div>
+    <div id="avm-widget"></div>
+  </main>
+  <script src="valuation-widget.js" data-api="" defer></script>
+</body>
+</html>
